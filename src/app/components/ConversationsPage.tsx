@@ -8,7 +8,7 @@ import { InternalChatPanel } from "./e2e/InternalChatPanel";
 import { useInternalConsultation } from "../hooks/useInternalConsultation";
 import { useInternalPersonaContext } from "../contexts/InternalPersonaContext";
 import type { InternalPersona } from "../types/internal-persona";
-import { toast } from "sonner@2.0.3";
+import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogAction,

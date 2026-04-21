@@ -21,7 +21,7 @@ import { DeleteConfirmationDialogVariant2 } from './DeleteConfirmationDialogVari
 import { DeleteConfirmationDialogVariant3 } from './DeleteConfirmationDialogVariant3';
 import { DeleteConfirmationDialogVariant4 } from './DeleteConfirmationDialogVariant4';
 import { Trash2, CheckCircle2, Sparkles, Flame, Zap, Target } from 'lucide-react';
-import { useSnackbar } from 'notistack@3.0.2';
+import { useSnackbar } from 'notistack';
 
 export default function DeleteConfirmationDialogShowcase() {
   const [isOpenOriginal, setIsOpenOriginal] = useState(false);

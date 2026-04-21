@@ -43,7 +43,7 @@ import {
   ChevronRight,
   Info,
 } from "lucide-react";
-import { toast } from "sonner@2.0.3";
+import { toast } from "sonner";
 import ExistingTemplatesPage from "./ExistingTemplatesPage";
 import {
   Collapsible,

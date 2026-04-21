@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { cn } from "./components/ui/utils";
 import { motion, AnimatePresence } from "motion/react";
-import { SnackbarProvider } from "notistack@3.0.2";
+import { SnackbarProvider } from "notistack";
 import CustomSnackbar from "./components/CustomSnackbar";
 import { DarkModeProvider } from "./components/DarkModeContext";
 import {

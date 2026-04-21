@@ -1215,7 +1215,6 @@ export function ConversationInfoPanel({
         >
           <div className="flex items-center gap-3 mb-4">
             <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center"
               className="w-8 h-8 rounded-xl bg-chart-2/15 flex items-center justify-center"
             >
               <MapPin className="w-4 h-4 text-chart-2" />

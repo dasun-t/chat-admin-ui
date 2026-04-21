@@ -28,7 +28,7 @@ import { VariableFiller } from "./quickReply/VariableFiller";
 import { useQuickReplies } from "@/hooks/useQuickReplies";
 import { QuickReply } from "@/types/quickReply";
 import { detectShortcutInText } from "@/utils/quickReplyIntegration";
-import { toast } from "sonner@2.0.3";
+import { toast } from "sonner";
 
 interface ReplyTabProps {
   onSendMessage: (message: string, files?: File[]) => void;

@@ -28,7 +28,7 @@ import ModernPagination from "./ModernPagination";
 import CommandPalette from "./CommandPalette";
 import RichTextEditor from "./RichTextEditor";
 import AdvancedDataTable from "./AdvancedDataTable";
-import { useSnackbar } from "notistack@3.0.2";
+import { useSnackbar } from "notistack";
 import { Copy, CheckCircle, Bot, Settings, MessageCircle, Clock, CheckCircle2, XCircle, Filter, Search, MoreVertical, User, Mail, Phone, Calendar, Hash, Sparkles } from "lucide-react";
 import { SnackbarVariantsShowcase } from "./SnackbarIconVariants";
 import ConversationQuickActionsShowcase from "./ConversationQuickActionsShowcase";
@@ -375,7 +375,7 @@ const SnackbarsTab = () => {
         </h2>
         <p className="text-brand-neutral dark:text-brand-neutral-light mb-4">
           A comprehensive notification system with 20 variants, actions, progress tracking, and sound effects.
-          All notifications use the <code className="px-2 py-1 bg-brand-secondary/50 dark:bg-slate-800 rounded text-sm">notistack@3.0.2</code> library with custom styling.
+          All notifications use the <code className="px-2 py-1 bg-brand-secondary/50 dark:bg-slate-800 rounded text-sm">notistack</code> library with custom styling.
         </p>
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline" className="bg-white/50 dark:bg-slate-900/50">
@@ -1201,14 +1201,14 @@ setTimeout(() => enqueueSnackbar("Fifth notification (will queue)", { variant: "
             <Label className="text-sm font-semibold mb-2 block">1. Install notistack</Label>
             <CodeBlock
               id="install"
-              code={`npm install notistack@3.0.2`}
+              code={`npm install notistack`}
             />
           </div>
           <div>
             <Label className="text-sm font-semibold mb-2 block">2. Wrap your app with SnackbarProvider (App.tsx)</Label>
             <CodeBlock
               id="provider-setup"
-              code={`import { SnackbarProvider } from "notistack@3.0.2";
+              code={`import { SnackbarProvider } from "notistack";
 import CustomSnackbar from "./components/CustomSnackbar";
 
 export default function App() {
@@ -1235,7 +1235,7 @@ export default function App() {
             <Label className="text-sm font-semibold mb-2 block">3. Use in any component</Label>
             <CodeBlock
               id="usage"
-              code={`import { useSnackbar } from "notistack@3.0.2";
+              code={`import { useSnackbar } from "notistack";
 
 function MyComponent() {
   const { enqueueSnackbar } = useSnackbar();

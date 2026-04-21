@@ -11,7 +11,7 @@ import { Progress } from "./ui/progress";
 import { Separator } from "./ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { useWhatsAppIntegration, type WhatsAppIntegrationData } from "./WhatsAppIntegrationContext";
-import { toast } from "sonner@2.0.3";
+import { toast } from "sonner";
 import { WhatsAppCallingCard } from "./WhatsAppCallingCard";
 import { EnableCallingModal } from "./EnableCallingModal";
 import { ContactSalesModal } from "./ContactSalesModal";
