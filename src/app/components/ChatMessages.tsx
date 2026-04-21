@@ -13,7 +13,6 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { User, UserCog, MapPin, Clock } from "lucide-react";
-import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import { format, isToday } from "date-fns";
 
@@ -93,13 +92,11 @@ const parseCustomDate = (dateString: any): Date => {
 const senderIcons = {
   bot: (
     <div className="relative w-8 h-8 min-w-8 min-h-8 rounded-lg bg-muted flex items-center justify-center shadow-sm">
-      <Image
+      <img
         src={iconPaths.senderIcons}
         alt="Bot"
-        width={20}
-        height={20}
         title={`${appName} Bot`}
-        className="rounded object-contain"
+        className="w-5 h-5 rounded object-contain"
       />
     </div>
   ),

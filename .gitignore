@@ -1,3 +1,5 @@
 .omx/
+.playwright-mcp/
 dist/
 node_modules/
+

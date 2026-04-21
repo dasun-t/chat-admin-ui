@@ -20,7 +20,6 @@ import useSWR, { mutate } from "swr";
 import fetcher from "@/utils/fetcher";
 import ContactSalesAdmin from "@/components/ContactSalesAdmin";
 import Loading from "@/components/Loading";
-import Link from "next/link";
 import { appName } from "@/config/iconPaths";
 import { EnterpriseContext } from "@/components/Auth";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
