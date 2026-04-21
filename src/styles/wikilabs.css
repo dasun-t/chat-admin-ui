@@ -1,0 +1,155 @@
+/**
+ * WikiLabs Brand Theme
+ * Override CSS variables for WikiLabs branding
+ * This file should be loaded after globals.css to override the default theme
+ */
+
+:root {
+  /* WikiLabs Brand Colors - Light Mode */
+  --brand-primary: #2c94e3;
+  --brand-primary-light: #4DA8E8;
+  --brand-primary-dark: #2380C8;
+  --brand-secondary: #EBF5FF;
+  --brand-accent: #22B8CF;
+  
+  /* Blue-Tinted Neutrals for Brand Cohesion */
+  --brand-neutral: #6B8AA8;
+  --brand-neutral-light: #9FB3C8;
+  --brand-neutral-dark: #2B3E52;
+
+  /* Base Colors */
+  --background: #ffffff;
+  --foreground: #1a2938;
+  --card: #ffffff;
+  --card-foreground: #1a2938;
+  --popover: #ffffff;
+  --popover-foreground: #1a2938;
+  
+  /* Semantic Colors */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-neutral-dark);
+  --muted: #EBF5FF;
+  --muted-foreground: var(--brand-neutral);
+  --accent: var(--brand-accent);
+  --accent-foreground: #ffffff;
+  
+  /* Status Colors */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  
+  /* UI Elements */
+  --border: #C5DDEF;
+  --input: #EBF5FF;
+  --input-background: #EBF5FF;
+  --switch-background: #9FB3C8;
+  --ring: var(--brand-primary);
+  
+  /* Chart Colors - Cyan-Based Palette */
+  --chart-1: #2c94e3;
+  --chart-2: #22B8CF;
+  --chart-3: #F59E0B;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  
+  /* Sidebar Colors */
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--brand-neutral-dark);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #EBF5FF;
+  --sidebar-accent-foreground: var(--brand-neutral-dark);
+  --sidebar-border: #C5DDEF;
+  --sidebar-ring: var(--brand-primary);
+
+  /* Scrollbar Colors */
+  --scrollbar-thumb: var(--brand-primary);
+  --scrollbar-thumb-hover: var(--brand-primary-dark);
+  --scrollbar-track: transparent;
+
+  --extra-thin-scrollbar-thumb: var(--brand-neutral-light);
+  --extra-thin-scrollbar-thumb-hover: var(--brand-neutral-dark);
+  
+  /* Chat-Specific Colors */
+  --agent-bubble-color: hsl(205 75% 53% / 0.9);
+  --accent-color: var(--brand-primary);
+}
+
+.dark {
+  /* WikiLabs Brand Colors - Dark Mode */
+  --brand-primary: #2c94e3;
+  --brand-primary-light: #4DA8E8;
+  --brand-primary-dark: #2380C8;
+  --brand-secondary: #0F2B44;
+  --brand-accent: #22B8CF;
+  
+  /* Blue-Tinted Neutrals for Dark Mode */
+  --brand-neutral: #9FB3C8;
+  --brand-neutral-light: #C5DDEF;
+  --brand-neutral-dark: #E1EBF5;
+
+  /* Dark Mode Base Colors */
+  --background: #0A1929;
+  --foreground: #E1EBF5;
+  --card: #0F2B44;
+  --card-foreground: #E1EBF5;
+  --popover: #1A3A5C;
+  --popover-foreground: #E1EBF5;
+  
+  /* Semantic Colors */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-neutral-dark);
+  --muted: #1A3A5C;
+  --muted-foreground: var(--brand-neutral);
+  --accent: var(--brand-accent);
+  --accent-foreground: #0A1929;
+  
+  /* Status Colors */
+  --destructive: #f87171;
+  --destructive-foreground: #0A1929;
+  
+  /* UI Elements */
+  --border: #2A4A6A;
+  --input: #1A3A5C;
+  --input-background: #1A3A5C;
+  --switch-background: #2A4A6A;
+  --ring: var(--brand-primary);
+  
+  /* Chart Colors - Adjusted for Dark Mode */
+  --chart-1: #2c94e3;
+  --chart-2: #22B8CF;
+  --chart-3: #fbbf24;
+  --chart-4: #a78bfa;
+  --chart-5: #f472b6;
+  
+  /* Sidebar Colors */
+  --sidebar: #0F2B44;
+  --sidebar-foreground: var(--brand-neutral-dark);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1A3A5C;
+  --sidebar-accent-foreground: var(--brand-neutral-dark);
+  --sidebar-border: #2A4A6A;
+  --sidebar-ring: var(--brand-primary);
+
+  /* Scrollbar Colors */
+  --scrollbar-thumb: var(--brand-primary);
+  --scrollbar-thumb-hover: var(--brand-primary-dark);
+  --scrollbar-track: transparent;
+
+  --extra-thin-scrollbar-thumb: var(--brand-neutral);
+  --extra-thin-scrollbar-thumb-hover: var(--brand-neutral-light);
+  
+  /* Chat-Specific Colors */
+  --agent-bubble-color: hsl(205 75% 53% / 0.85);
+  --accent-color: var(--brand-primary);
+  
+  /* WhatsApp Colors for Dark Mode */
+  --whatsapp: 145 91% 50%;
+  --whatsapp-dark: 145 91% 55%;
+  --whatsapp-light: 145 30% 20%;
+  --whatsapp-hover: 145 91% 60%;
+}

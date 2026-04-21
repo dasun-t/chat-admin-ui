@@ -1,0 +1,186 @@
+                ) : authPageType === 'config-totp' ? (
+                  <motion.div
+                    key="config-totp-form"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="w-full max-w-lg mx-auto"
+                  >
+                    {/* Compact Header */}
+                    <div className="text-center mb-6">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{
+                          delay: 0.2,
+                          type: "spring",
+                          stiffness: 200,
+                          damping: 15,
+                        }}
+                        className="w-12 h-12 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-3"
+                      >
+                        <Shield className="w-6 h-6 text-brand-primary" />
+                      </motion.div>
+                      <h1 className="text-center text-foreground mb-2">
+                        Mobile Authenticator Setup
+                      </h1>
+                    </div>
+
+                    {/* Single compact card */}
+                    <div className="bg-card border border-border rounded-xl p-6 space-y-5">
+                      {/* Step 1: Install App */}
+                      <div>
+                        <p className="text-sm text-foreground mb-2">
+                          <span className="text-muted-foreground">1.</span> Install one of the following applications on your mobile:
+                        </p>
+                        <ul className="text-sm text-foreground space-y-1 ml-5 list-disc">
+                          {mockKcContext.totp.policy.supportedApplications.map((app: string, index: number) => (
+                            <li key={index}>{app}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <Separator className="bg-border" />
+
+                      {/* Step 2: Scan QR or Enter Manually */}
+                      <div>
+                        <p className="text-sm text-foreground mb-3">
+                          <span className="text-muted-foreground">2.</span>{' '}
+                          {totpManualMode 
+                            ? "Open the application and enter the key:" 
+                            : "Open the application and scan the barcode:"}
+                        </p>
+
+                        <AnimatePresence mode="wait">
+                          {!totpManualMode ? (
+                            // QR Code Mode
+                            <motion.div
+                              key="qr-mode"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="space-y-3"
+                            >
+                              <div className="flex justify-center">
+                                <div className="bg-white p-3 rounded-lg border border-border inline-block">
+                                  <img
+                                    src={`data:image/png;base64, ${mockKcContext.totp.totpSecretQrCode}`}
+                                    alt="QR Code for authenticator setup"
+                                    className="w-40 h-40"
+                                  />
+                                </div>
+                              </div>
+                              <p className="text-center text-sm">
+                                <button
+                                  type="button"
+                                  onClick={() => setTotpManualMode(true)}
+                                  className="text-brand-primary hover:text-brand-primary-dark underline"
+                                >
+                                  Unable to scan?
+                                </button>
+                              </p>
+                            </motion.div>
+                          ) : (
+                            // Manual Mode
+                            <motion.div
+                              key="manual-mode"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="space-y-3"
+                            >
+                              <div className="bg-muted/50 border border-border rounded-lg p-3">
+                                <p className="text-xs text-muted-foreground mb-1">Secret Key</p>
+                                <code className="font-mono text-sm text-foreground break-all block">
+                                  {mockKcContext.totp.totpSecretEncoded}
+                                </code>
+                              </div>
+                              <p className="text-center text-sm">
+                                <button
+                                  type="button"
+                                  onClick={() => setTotpManualMode(false)}
+                                  className="text-brand-primary hover:text-brand-primary-dark underline"
+                                >
+                                  Scan barcode?
+                                </button>
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+
+                      <Separator className="bg-border" />
+
+                      {/* Step 3: Verify */}
+                      <div>
+                        <p className="text-sm text-foreground mb-4">
+                          <span className="text-muted-foreground">3.</span> Enter the one-time code provided by the application and click Submit to finish the setup.
+                        </p>
+
+                        <div className="space-y-3">
+                          {/* OTP Code Input */}
+                          <div className="space-y-2">
+                            <label htmlFor="totp-code" className="block text-sm text-foreground">
+                              One-time code <span className="text-destructive">*</span>
+                            </label>
+                            <Input
+                              id="totp-code"
+                              type="text"
+                              autoComplete="one-time-code"
+                              value={totpOtpValue}
+                              onChange={(e) => {
+                                setTotpOtpValue(e.currentTarget.value);
+                                setTotpOtpTouched(true);
+                              }}
+                              placeholder="000000"
+                              maxLength={6}
+                              className="h-10 text-center tracking-widest font-mono bg-input-background border-border"
+                            />
+                          </div>
+
+                          {/* Device Name Input */}
+                          <div className="space-y-2">
+                            <label htmlFor="device-name" className="block text-sm text-foreground">
+                              Device name (optional)
+                            </label>
+                            <Input
+                              id="device-name"
+                              type="text"
+                              autoComplete="off"
+                              value={totpUserLabel}
+                              onChange={(e) => {
+                                setTotpUserLabel(e.currentTarget.value);
+                                setTotpLabelTouched(true);
+                              }}
+                              placeholder="My Phone"
+                              className="h-10 bg-input-background border-border"
+                            />
+                          </div>
+
+                          <div className="space-y-2 pt-2">
+                            <Button
+                              className="w-full h-10 rounded-lg bg-brand-primary hover:bg-brand-primary-dark text-white"
+                              disabled={!totpOtpValue || totpOtpValue.length < 6}
+                              onClick={() => {
+                                // Handle TOTP setup completion
+                                console.log('TOTP setup completed', { totpOtpValue, totpUserLabel });
+                              }}
+                            >
+                              Submit
+                            </Button>
+
+                            <Button
+                              variant="outline"
+                              className="w-full h-10 rounded-lg border-border hover:bg-muted"
+                              onClick={() => switchToPage('login')}
+                            >
+                              Cancel
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : null}

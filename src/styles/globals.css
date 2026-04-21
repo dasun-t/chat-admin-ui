@@ -1,0 +1,552 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand Colors - 60-30-10 Rule */
+  --brand-primary: #006489;
+  --brand-primary-light: #0080aa;
+  --brand-primary-dark: #004d6b;
+  --brand-secondary: #f8fafc;
+  --brand-accent: #10b981;
+  --brand-neutral: #64748b;
+  --brand-neutral-light: #94a3b8;
+  --brand-neutral-dark: #334155;
+
+  --font-size: 14px;
+  --background: #ffffff;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-neutral-dark);
+  --muted: #f1f5f9;
+  --muted-foreground: var(--brand-neutral);
+  --accent: var(--brand-accent);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #f8fafc;
+  --input-background: #f8fafc;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--brand-primary);
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-accent);
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #ec4899;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--brand-neutral-dark);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f8fafc;
+  --sidebar-accent-foreground: var(--brand-neutral-dark);
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: var(--brand-primary);
+
+  /* Scrollbar Colors */
+  --scrollbar-thumb: var(--brand-primary);
+  --scrollbar-thumb-hover: var(--brand-primary-dark);
+  --scrollbar-track: transparent;
+
+  --extra-thin-scrollbar-thumb: var(--brand-neutral-light);
+  --extra-thin-scrollbar-thumb-hover: var(--brand-neutral-dark);
+
+  /* Internal Chat Gradients - Using SproutBg colors */
+  --internal-chat-gradient-1-start: #BD00FF;
+  --internal-chat-gradient-1-end: #27CDF1;
+  --internal-chat-gradient-2-start: #00FCDE;
+  --internal-chat-gradient-2-end: #8E3AFA;
+  
+  /* Internal Chat Glassmorphism */
+  --internal-chat-bg: rgba(255, 255, 255, 0.7);
+  --internal-chat-border: rgba(189, 0, 255, 0.2);
+  --internal-chat-glass-blur: 12px;
+  
+  /* Message Gradients */
+  --message-agent-gradient-start: var(--brand-primary);
+  --message-agent-gradient-end: var(--brand-primary-light);
+  --message-persona-gradient-start: rgba(189, 0, 255, 0.15);
+  --message-persona-gradient-end: rgba(39, 205, 241, 0.15);
+}
+
+.dark {
+  /* Adapted brand colors for dark mode */
+  --brand-primary: #22d3ee; /* Cyan-400 - similar to your teal/blue */
+  --brand-primary-light: #67e8f9; /* Cyan-300 - lighter variant */
+  --brand-primary-dark: #0891b2; /* Cyan-600 - darker variant */
+  --brand-secondary: #1e293b; /* Dark gray instead of light */
+  --brand-accent: #34d399; /* Emerald-400 - similar green tone */
+  --brand-neutral: #94a3b8; /* Slate-400 - inverted neutral */
+  --brand-neutral-light: #cbd5e1; /* Slate-300 - lighter gray */
+  --brand-neutral-dark: #f8fafc; /* Very light gray for text */
+
+  /* Rest of your dark mode variables */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #334155;
+  --popover-foreground: #f8fafc;
+  --primary: var(--brand-primary);
+  --primary-foreground: #0f172a;
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-neutral-dark);
+  --muted: #334155;
+  --muted-foreground: var(--brand-neutral);
+  --accent: var(--brand-accent);
+  --accent-foreground: #0f172a;
+  --destructive: #f87171; /* Red-400 - softer red */
+  --destructive-foreground: #0f172a;
+  --border: #475569;
+  --input: #334155;
+  --input-background: #334155;
+  --switch-background: #475569;
+  --ring: var(--brand-primary);
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-accent);
+  --chart-3: #fbbf24; /* Amber-400 */
+  --chart-4: #a78bfa; /* Violet-400 */
+  --chart-5: #f472b6; /* Pink-400 */
+  --sidebar: #1e293b;
+  --sidebar-foreground: var(--brand-neutral-dark);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: var(--brand-neutral-dark);
+  --sidebar-border: #475569;
+  --sidebar-ring: var(--brand-primary);
+  --scrollbar-thumb: var(--brand-primary);
+  --scrollbar-thumb-hover: var(--brand-primary-dark);
+  --scrollbar-track: transparent;
+  
+  /* Internal Chat Gradients - Dark Mode */
+  --internal-chat-gradient-1-start: #BD00FF;
+  --internal-chat-gradient-1-end: #27CDF1;
+  --internal-chat-gradient-2-start: #00FCDE;
+  --internal-chat-gradient-2-end: #8E3AFA;
+  
+  /* Internal Chat Glassmorphism - Dark Mode */
+  --internal-chat-bg: rgba(30, 41, 59, 0.7);
+  --internal-chat-border: rgba(189, 0, 255, 0.3);
+  --internal-chat-glass-blur: 12px;
+  
+  /* Message Gradients - Dark Mode */
+  --message-agent-gradient-start: var(--brand-primary);
+  --message-agent-gradient-end: var(--brand-primary-light);
+  --message-persona-gradient-start: rgba(189, 0, 255, 0.2);
+  --message-persona-gradient-end: rgba(39, 205, 241, 0.2);
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-neutral: var(--brand-neutral);
+  --color-brand-neutral-light: var(--brand-neutral-light);
+  --color-brand-neutral-dark: var(--brand-neutral-dark);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(
+    --sidebar-primary-foreground
+  );
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(
+    --sidebar-accent-foreground
+  );
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--scrollbar-thumb-hover);
+  --color-scrollbar-track: var(--scrollbar-track);
+  
+  --color-whatsapp: hsl(var(--whatsapp));
+  --color-whatsapp-dark: hsl(var(--whatsapp-dark));
+  --color-whatsapp-light: hsl(var(--whatsapp-light));
+  --color-whatsapp-hover: hsl(var(--whatsapp-hover));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Roboto",
+      "Oxygen",
+      "Ubuntu",
+      "Cantarell",
+      sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(
+    :not(:has([class*=" text-"]), :not(:has([class^="text-"])))
+  ) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom Scrollbar Utilities */
+@layer utilities {
+  /* Standard thin scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+    transition: all 0.2s ease-in-out;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+  .scrollbar-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-button:single-button,
+  .scrollbar-thin::-webkit-scrollbar-button:double-button {
+    height: 0;
+    width: 0;
+    background: transparent;
+  }
+
+  /* Extra thin scrollbar */
+  .scrollbar-extra-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-extra-thin::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .scrollbar-extra-thin::-webkit-scrollbar-thumb {
+    background: var(--extra-thin-scrollbar-thumb);
+    border-radius: 2px;
+    transition: all 0.2s ease-in-out;
+  }
+  .scrollbar-extra-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--extra-thin-scrollbar-thumb-hover);
+  }
+  .scrollbar-extra-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .scrollbar-extra-thin::-webkit-scrollbar-button:single-button,
+  .scrollbar-extra-thin::-webkit-scrollbar-button:double-button {
+    height: 0;
+    width: 0;
+    background: transparent;
+  }
+
+  /* Auto-hide modifier */
+  .scrollbar-auto-hide::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  .scrollbar-auto-hide::-webkit-scrollbar-thumb {
+    background: transparent !important;
+  }
+
+  /* Specific auto-hide behavior for thin scrollbar */
+  .scrollbar-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-track {
+    background: var(--scrollbar-track) !important;
+  }
+  .scrollbar-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb) !important;
+  }
+  .scrollbar-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover) !important;
+  }
+
+  /* Specific auto-hide behavior for extra-thin scrollbar */
+  .scrollbar-extra-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-track {
+    background: var(--scrollbar-track) !important;
+  }
+  .scrollbar-extra-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-thumb {
+    background: var(--extra-thin-scrollbar-thumb) !important;
+  }
+  .scrollbar-extra-thin.scrollbar-auto-hide:hover::-webkit-scrollbar-thumb:hover {
+    background: var(
+      --extra-thin-scrollbar-thumb-hover
+    ) !important;
+  }
+}
+
+.scrollable-container {
+  overflow-y: auto;
+  overflow-x: clip;
+}
+
+/* Custom responsive width utilities */
+@layer utilities {
+  .min-w-100 {
+    min-width: 25rem; /* 400px */
+  }
+}
+
+/* Snackbar time bar animation */
+@keyframes time-bar-reduce {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-time-bar {
+  animation: time-bar-reduce 5000ms linear forwards;
+}
+
+/* Message highlight animation for ChatMessages */
+@keyframes message-highlight-pulse {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: hsl(var(--primary) / 0.1);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.message-highlight {
+  animation: message-highlight-pulse 2s ease-in-out;
+}
+
+/* Chat messages specific colors */
+:root {
+  --agent-bubble-color: hsl(var(--primary) / 0.9);
+  --accent-color: var(--brand-primary);
+  
+  /* WhatsApp Colors */
+  --whatsapp: 145 91% 45%;
+  --whatsapp-dark: 172 56% 32%;
+  --whatsapp-light: 90 55% 87%;
+  --whatsapp-hover: 144 80% 43%;
+}
+
+.dark {
+  --agent-bubble-color: hsl(var(--primary) / 0.85);
+  --accent-color: var(--brand-primary);
+  
+  /* WhatsApp Colors for Dark Mode */
+  --whatsapp: 145 91% 50%;
+  --whatsapp-dark: 145 91% 55%;
+  --whatsapp-light: 145 30% 20%;
+  --whatsapp-hover: 145 91% 60%;
+}
+
+/* Chat Background Patterns */
+@layer utilities {
+  .chat-pattern-dots {
+    background-color: hsl(var(--muted) / 0.2);
+    background-image: 
+      radial-gradient(circle, hsl(var(--muted-foreground) / 0.15) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  
+  .chat-pattern-grid {
+    background-color: hsl(var(--muted) / 0.15);
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .chat-pattern-diagonal {
+    background-color: hsl(var(--muted) / 0.2);
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        hsl(var(--muted-foreground) / 0.08) 10px,
+        hsl(var(--muted-foreground) / 0.08) 20px
+      );
+  }
+
+  /* Internal Chat Utilities */
+  .internal-chat-background {
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      var(--internal-chat-gradient-1-start) 0%,
+      var(--internal-chat-gradient-1-end) 100%
+    );
+  }
+
+  .internal-chat-glass {
+    background: var(--internal-chat-bg);
+    backdrop-filter: blur(var(--internal-chat-glass-blur));
+    -webkit-backdrop-filter: blur(var(--internal-chat-glass-blur));
+    border: 1px solid var(--internal-chat-border);
+  }
+
+  .internal-chat-message-agent {
+    background: linear-gradient(
+      135deg,
+      var(--message-agent-gradient-start) 0%,
+      var(--message-agent-gradient-end) 100%
+    );
+  }
+
+  .internal-chat-message-persona {
+    background: linear-gradient(
+      135deg,
+      var(--message-persona-gradient-start) 0%,
+      var(--message-persona-gradient-end) 100%
+    );
+  }
+}
+
+/* Ripple Effect Animation */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ripple-effect.active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* AI Streaming Cursor Animation */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor::after {
+  content: '|';
+  animation: blink-cursor 1s infinite;
+  margin-left: 2px;
+}
